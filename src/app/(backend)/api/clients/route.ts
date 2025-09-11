@@ -21,7 +21,6 @@ export async function GET() {
         await mongoose.connect(connectionString);
         return NextResponse.json({ result: true });
     } catch (error) {
-        console.error("Error connecting to MongoDB:", error);
         return NextResponse.json({ result: false, error: error });
     }
 }
@@ -66,7 +65,6 @@ export async function POST(req: Request) {
 
         return NextResponse.json({ message: 'Email sent successfully!' });
     } catch (error) {
-        console.error("Error handling POST request:", error);
         return NextResponse.json({ result: false, error: (error as Error).message });
     }
 }

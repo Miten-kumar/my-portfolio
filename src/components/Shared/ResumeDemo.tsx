@@ -12,10 +12,8 @@ export function ResumeDemo() {
     const router = useRouter()
     const handleDownload = async (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault(); // Prevent default button behavior
-        console.log('Download button clicked');
         try {
             const response = await fetch('/Miten_Resume.pdf');
-            console.log('File fetched successfully');
             const blob = await response.blob();
             const url = window.URL.createObjectURL(blob);
             const link = document.createElement('a');
@@ -41,7 +39,8 @@ export function ResumeDemo() {
                 <div className="sm:flex block space-y-4 sm:space-y-0 space-x-0 sm:space-x-2 md:space-x-4 cursor-pointer text-xs md:text-sm md:mt-20 mt-10 md:mb-2 mb-5 justify-center items-center ">
                     <Link href="https://maps.app.goo.gl/hxd1M2zPHjEN8g2p9" target="_blank" className="block">Navsari <IconMapPin className="inline mb-0.5" size={16} /></Link >
                     <Separator orientation="vertical" className="hidden lg:flex" />
-                    <Link className="block" href="tel:+91 9978956468" >+91 9978956468 <IconPhone className="inline mb-0.5" size={16} /></Link>
+                    {/* my number is diffrent so  */}
+                    <Link className="block" href="tel:+91 9510039054" >+91 9978956468 <IconPhone className="inline mb-0.5" size={16} /></Link>
                     <Separator orientation="vertical" className="hidden lg:flex" />
                     <Link className="block" href="mailto:mitenpate1234@gmail.com" >mitenpate1234@gmail.com <IconMail className="inline" size={16} /></Link>
                     <Separator orientation="vertical" className="hidden lg:flex" />
@@ -62,7 +61,7 @@ export function ResumeDemo() {
 
                 <hr className="my-10 w-11/12  " />
 
-                <h5>Experience <IconCode className="inline " size={18} /><span className="block mt-1 text-xs md:text-sm ">  ( 1 year 4 Month )</span> </h5>
+                <h5>Experience <IconCode className="inline " size={18} /><span className="block mt-1 text-xs md:text-sm ">  ( 2 year 7 Month )</span> </h5>
                 <div className="md:space-y-10 space-y-4 mt-10 text-xs md:text-sm">
                     <div className="flex my-14  flex-col">
                         <div className="md:flex grid grid-cols-1 justify-between  items-start ">
