@@ -4,6 +4,55 @@ import { Timeline } from "@/components/ui/timeline";
 export function TimelineDemo() {
   const data = [
     {
+      title: "2025 - 2026",
+      content: (
+        <div>
+          <p className="mb-8 text-sm font-normal text-neutral-800 md:text-base dark:text-neutral-200">
+            Continuing as a Full Stack Developer on <strong>SupplyHive</strong>, and sharing write-ups on engineering practices around infrastructure and AI system design.
+          </p>
+
+          <div className="border rounded-lg p-4 shadow-sm hover:shadow-md transition">
+            <a
+              href="https://medium.com/@miten.patel_67993/taming-the-bill-strategies-for-optimizing-infrastructure-costs-in-the-age-of-ai-e124deef0807"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col"
+            >
+              <h3 className="text-lg font-semibold text-black dark:text-white">
+                Taming the Bill: Strategies for Optimizing Infrastructure Costs in the Age of AI
+              </h3>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-2">
+                How product teams can control cloud and AI costs without weakening reliability, performance, or growth — right-sizing, autoscaling, storage tiering, model routing, and cost-per-value attribution.
+              </p>
+              <span className="text-blue-500 mt-2 underline">
+                Read more →
+              </span>
+            </a>
+          </div>
+
+          <div className="border rounded-lg p-4 shadow-sm hover:shadow-md transition mt-4">
+            <a
+              href="https://medium.com/@miten.patel_67993/ai-systems-for-production-beyond-the-prompt-architecting-multi-agent-ai-systems-for-production-1088c6effb0f"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col"
+            >
+              <h3 className="text-lg font-semibold text-black dark:text-white">
+                AI Systems for Production, Beyond the Prompt: Architecting Multi-Agent AI Systems for Production
+              </h3>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-2">
+                Why AI pilots stall before production, and the orchestration patterns, guardrails, and metrics that turn multi-agent systems into real, reliable software.
+              </p>
+              <span className="text-blue-500 mt-2 underline">
+                Read more →
+              </span>
+            </a>
+          </div>
+
+        </div>
+      ),
+    },
+    {
       title: "2024 -2025",
       content: (
         <div>

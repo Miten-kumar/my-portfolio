@@ -24,7 +24,7 @@ export default function RootLayout({
       <meta property="og:image" content='https://i.ibb.co/B3vqkrr/Screenshot-2024-06-19-013106.png' key="og_image_global" />
       <meta property="og:url" content="https://my-portfolio-kappa-bay.vercel.app/" />
       <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" disableTransitionOnChange>
           <NotificationProvider>
             <NavbarDemo />
             {children}
