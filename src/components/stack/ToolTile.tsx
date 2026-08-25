@@ -1,0 +1,14 @@
+import Image from "next/image";
+import type { Tool } from "@/data/tools";
+import { StaggerItem } from "@/components/motion/Stagger";
+
+export function ToolTile({ tool }: { tool: Tool }) {
+  return (
+    <StaggerItem className="neu-raised group flex flex-col items-center gap-4 rounded-2xl p-6 text-center transition-shadow duration-normal hover:neu-inset">
+      <span className="neu-raised-sm flex h-14 w-14 items-center justify-center rounded-2xl p-3">
+        <Image src={tool.logo} alt={tool.name} width={32} height={32} className="h-full w-full object-contain" />
+      </span>
+      <span className="text-sm font-medium text-foreground/85">{tool.name}</span>
+    </StaggerItem>
+  );
+}

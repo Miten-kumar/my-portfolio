@@ -43,7 +43,7 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
                 rtl={false}
                 pauseOnFocusLoss
                 draggable
-                theme="light"
+                theme="dark"
                 pauseOnHover
                 className="toast-container"
                 transition={Slide}

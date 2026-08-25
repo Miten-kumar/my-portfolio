@@ -1,41 +1,51 @@
-import Image from 'next/image'
-import Link from 'next/link'
-import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconBrandX } from "@tabler/icons-react";
-import  notFound  from '../../public/not_found.png'
+import Image from "next/image";
+import Link from "next/link";
+import { GithubIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from "@/components/icons/BrandIcons";
+import { site } from "@/data/site";
+
+const socials = [
+  { href: site.social.linkedin, label: "LinkedIn", Icon: LinkedinIcon },
+  { href: site.social.instagram, label: "Instagram", Icon: InstagramIcon },
+  { href: site.social.github, label: "GitHub", Icon: GithubIcon },
+  { href: site.social.twitter, label: "Twitter", Icon: TwitterIcon },
+];
+
 export default function NotFound() {
   return (
-    <div className="md:max-w-[1460px] w-full mx-auto height-full">
-            <div className=' mx-auto grid md:grid-cols-2 grid-cols-1' >
-                <div className='flex  items-end justify-center mt-10'>
-                    <Image src={notFound} alt='noimage' className='md:h-full h-60 w-56 md:w-96'  />
-                </div>
-                <div className="md:w-full w-11/12 mx-auto md:mt-32 mt-10">
-                    <h2 className="text-center text-4xl md:mb-20 mb-10 leading-relaxed">AWWW...DON'T CRY.</h2>
-                    <h4 className="text-center mb-4 block tracking-wide font-normal">It's just a 404 Error</h4>
-                    <h4 className="text-center font-normal">What you're looking for may have been misplaced in Long Term Memory</h4>
-                    <div className="w-full tracking-wider mx-auto mt-20">
-                        <div className="flex justify-center flex-col items-center gap-4 text-neutral-400">
-                            <h3> Follow me on</h3>
-                            <div className="flex gap-4"> <Link target="_blank" href="https://www.linkedin.com/in/miten-patel-8939571b2" className="group">
-                                <IconBrandLinkedin className="w-8 h-8 text-gray-700 linkedin_icon transition duration-300 ease-in-out transform hover:scale-105" />
-                            </Link>
-                                <div className="flex gap-4">
-                                    <Link target="_blank" href="https://www.instagram.com/miten_02/" className="group">
-                                        <IconBrandInstagram className="w-8 h-8 text-gray-700  transition duration-300 instagram_icon transform hover:scale-105" />
-                                    </Link>
-                                </div>
+    <main className="section flex min-h-[100svh] flex-col items-center justify-center gap-10 pt-24 text-center sm:flex-row sm:gap-16 sm:text-left">
+      <Image
+        src="/not_found.png"
+        alt=""
+        width={320}
+        height={320}
+        className="h-48 w-48 opacity-90 sm:h-72 sm:w-72"
+        priority={false}
+      />
 
-                                <Link target="_blank" href="https://github.com/Miten-Kumar" className="group">
-                                    <IconBrandGithub className="w-8 h-8 text-gray-700 github_icon transition duration-300 ease-in-out transform hover:scale-105" />
-                                </Link>
-                                <Link target="_blank" href="https://twitter.com/miten03" className="group">
-                                    <IconBrandX className="w-8 h-8 text-gray-700 transition duration-300 ease-in-out transform hover:scale-105 gitlab_icon" />
-                                </Link>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div className="flex flex-col items-center gap-4 sm:items-start">
+        <h1 className="text-3xl sm:text-4xl">Aww… don&rsquo;t cry.</h1>
+        <p className="max-w-sm text-base">
+          It&rsquo;s just a 404. What you&rsquo;re looking for may have been misplaced in long-term memory.
+        </p>
+        <Link href="/" className="text-sm font-medium text-primary hover:underline">
+          Back to the homepage
+        </Link>
+
+        <div className="mt-6 flex items-center gap-4">
+          {socials.map(({ href, label, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={label}
+              className="neu-raised-sm flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-primary"
+            >
+              <Icon className="h-4 w-4" aria-hidden />
+            </a>
+          ))}
         </div>
-  )
+      </div>
+    </main>
+  );
 }

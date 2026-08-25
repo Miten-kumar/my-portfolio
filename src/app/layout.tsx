@@ -1,12 +1,62 @@
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
-import { ThemeProvider } from "@/components/provider/theme-provider";
-import { NavbarDemo } from "@/components/Shared/NavbarDemo";
+import { site } from "@/data/site";
 import { NotificationProvider } from "@/components/provider/NotificationContext";
-import { Analytics } from '@vercel/analytics/react';
-const inter = Inter({ subsets: ["latin"] });
+import { Navbar } from "@/components/layout/Navbar";
 
-export const metadata = {
+const bodyFont = Inter({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const monoFont = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: site.title,
+    template: `%s — ${site.name}`,
+  },
+  description: site.description,
+  keywords: [
+    "Miten Patel",
+    "Software Engineer",
+    "Full Stack Developer",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "NestJS",
+  ],
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  openGraph: {
+    type: "website",
+    url: site.url,
+    title: site.title,
+    description: site.description,
+    siteName: site.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+  },
+  icons: {
+    icon: "/favicon.ico",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -15,21 +65,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>Miten | Full Stack Web Developer</title>
-      <meta name="description" content="Explore the portfolio of Miten Patel, a skilled Full Stack Developer specializing in modern web application development. Discover projects, skills, and get in touch." />
-      <meta property="og:title" content="Miten | Full Stack Web Developer" />
-      <meta property="og:description" content="Explore the portfolio of Miten Patel, a skilled Full Stack Developer specializing in modern web application development. Discover projects, skills, and get in touch." />
-      <meta property="og:image" content='https://i.ibb.co/B3vqkrr/Screenshot-2024-06-19-013106.png' key="og_image_global" />
-      <meta property="og:url" content="https://my-portfolio-kappa-bay.vercel.app/" />
-      <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" disableTransitionOnChange>
-          <NotificationProvider>
-            <NavbarDemo />
-            {children}
-          </NotificationProvider>
-        </ThemeProvider>
+    <html
+      lang="en"
+      className={`${bodyFont.variable} ${monoFont.variable}`}
+    >
+      <body className="font-sans">
+        <NotificationProvider>
+          <Navbar />
+          {children}
+        </NotificationProvider>
         <Analytics />
       </body>
     </html>
