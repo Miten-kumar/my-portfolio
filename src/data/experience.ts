@@ -12,14 +12,16 @@ export type ExperienceEntry = {
 
 // Kept in sync with the resume PDF in /public (Miten_Resume.pdf) — that's
 // the source of truth for dates, metrics, and framing. One continuous role
-// at Aspire SoftServ since Feb 2023, with SupplyHive as the primary,
-// ongoing engagement and the earlier fintech platform work underneath it.
+// at Aspire SoftServ since Feb 2023, with the enterprise supplier platform
+// as the primary, ongoing engagement and the earlier fintech platform work
+// underneath it. Client/product names are kept generic by design — no
+// disclosure of the underlying company products.
 export const experience: ExperienceEntry[] = [
   {
     period: "Feb 2023 — Present",
     company: "Aspire SoftServ Private Ltd",
     role: "Software Engineer (Full Stack Developer)",
-    project: "SupplyHive — B2B Supplier Performance Management Platform",
+    project: "Enterprise Supplier Management Platform",
     current: true,
     summary:
       "Own client features end-to-end — from requirement discussions and story breakdown through delivery — across a 30-module NestJS/MongoDB backend and React/Redux frontend serving 20+ branded, multi-tenant client deployments.",
@@ -55,7 +57,7 @@ export const experience: ExperienceEntry[] = [
     period: "2023",
     company: "Aspire SoftServ Private Ltd",
     role: "Software Engineer (Full Stack Developer)",
-    project: "Fintech Platform — Blockchain Fund Investment & Asset Management",
+    project: "Fintech Website — Blockchain Fund Investment & Asset Management",
     summary:
       "Built a blockchain-based investment platform with secure KYC and payment integrations, alongside its animated marketing website.",
     highlights: [

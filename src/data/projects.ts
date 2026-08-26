@@ -21,12 +21,14 @@ export type Project = {
 
 // Real projects only — transcribed from the previous ProjectSectionDemo.tsx
 // and reconciled with the professional work already documented in
-// experience.ts. Order below is deliberate (SupplyHive first, most recent
-// client tooling last), not derived from `featured`.
+// experience.ts. Order below is deliberate (enterprise supplier platform
+// first, most recent client tooling last), not derived from `featured`.
+// Client/product names are kept generic by design — no disclosure of the
+// underlying company products.
 export const projects: Project[] = [
   {
-    slug: "supplyhive",
-    title: "SupplyHive",
+    slug: "enterprise-supplier-management-platform",
+    title: "Enterprise Supplier Management Platform",
     category: "Enterprise SaaS",
     period: "Feb 2023 — Present",
     role: "Software Engineer, Aspire SoftServ",
@@ -39,15 +41,15 @@ export const projects: Project[] = [
     outcome:
       "Cut API response times by 85–90% by identifying bottleneck queries and implementing Redis caching. Also mentored 6 interns and helped ship internationalization across 13 locales — the ownership grew well past just shipping features.",
     tech: ["React", "Redux", "TypeScript", "NestJS", "MongoDB", "Mongoose/Typegoose", "Redis", "Bull Queue", "OpenAI API", "Auth0", "GCP"],
-    image: "/supplyhive.png",
-    imageAlt: "SupplyHive supplier performance management marketing site",
+    image: "/enterprise-supplier-platform.png",
+    imageAlt: "Enterprise Supplier Management Platform marketing site",
     imagePosition: "left",
-    links: [{ label: "Visit site", href: "https://supplyhive.com" }],
+    links: [],
     featured: true,
   },
   {
-    slug: "liquidox",
-    title: "Liquidox",
+    slug: "fintech-investment-platform",
+    title: "Fintech Investment Platform",
     category: "Fintech / Web3",
     period: "2023",
     role: "Software Engineer, Aspire SoftServ",
