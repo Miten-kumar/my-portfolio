@@ -97,7 +97,7 @@ export const projects: Project[] = [
   },
   {
     slug: "kundli-report-generator",
-    title: "Kundli Report Generator",
+    title: "Project Kundal",
     category: "AI Engineering",
     period: "2026",
     role: "Solo, AI-assisted engineering",
