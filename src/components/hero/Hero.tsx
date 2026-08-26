@@ -10,8 +10,12 @@ import { Button } from "@/components/ui/button";
 import { TypedRole } from "@/components/hero/TypedRole";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-const roles = ["a Full-Stack Engineer.", "a Backend Architect.", "an AI Engineer.", "a Problem Solver."];
-
+const roles = [
+  "a Software Engineer.",
+  "a Full-Stack Developer.",
+  "a Vibe Coder.",
+  "a Problem Solver."
+];
 const socials = [
   { href: site.social.github, label: "GitHub", Icon: GithubIcon },
   { href: site.social.linkedin, label: "LinkedIn", Icon: LinkedinIcon },
