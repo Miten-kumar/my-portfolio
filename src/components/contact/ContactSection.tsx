@@ -30,8 +30,7 @@ export function ContactSection() {
           </div>
 
           <p className="text-sm">
-            I&rsquo;m available for select engagements and freelance work. Reach me directly below, or send a
-            message.
+            I&rsquo;d love to hear from you. Reach me directly below, or send a message.
           </p>
 
           <ul className="flex flex-col gap-3 text-sm">

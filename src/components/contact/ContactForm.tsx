@@ -15,22 +15,42 @@ type FormState = {
   description: string;
 };
 
+type FormErrors = Partial<Record<keyof FormState, string>>;
+
 const initialState: FormState = { firstname: "", lastname: "", email: "", description: "" };
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validate(form: FormState): FormErrors {
+  const errors: FormErrors = {};
+
+  if (!form.firstname.trim()) errors.firstname = "Your name is required.";
+
+  if (!form.email.trim()) errors.email = "Email is required.";
+  else if (!EMAIL_REGEX.test(form.email.trim())) errors.email = "Enter a valid email address.";
+
+  if (!form.description.trim()) errors.description = "Please add a short message.";
+
+  return errors;
+}
 
 export function ContactForm() {
   const { notify } = useNotification();
   const [form, setForm] = useState<FormState>(initialState);
+  const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (field: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [field]: e.target.value }));
+    setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!form.firstname || !form.email || !form.description) {
-      notify("Please fill in your name, email, and message.", "error");
+    const nextErrors = validate(form);
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      notify("Please fix the highlighted fields.", "error");
       return;
     }
 
@@ -39,13 +59,19 @@ export function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          firstname: form.firstname.trim(),
+          lastname: form.lastname.trim(),
+          email: form.email.trim(),
+          description: form.description.trim(),
+        }),
       });
 
       if (!res.ok) throw new Error("Request failed");
 
       notify("Message sent — I'll get back to you within 24 hours.", "success");
       setForm(initialState);
+      setErrors({});
     } catch {
       notify("Something went wrong sending that. Please try again.", "error");
     } finally {
@@ -58,7 +84,19 @@ export function ContactForm() {
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <Label htmlFor="firstname" className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Your name*</Label>
-          <Input id="firstname" required value={form.firstname} onChange={handleChange("firstname")} autoComplete="given-name" />
+          <Input
+            id="firstname"
+            required
+            value={form.firstname}
+            onChange={handleChange("firstname")}
+            autoComplete="given-name"
+            aria-invalid={!!errors.firstname}
+            aria-describedby={errors.firstname ? "firstname-error" : undefined}
+            className={errors.firstname ? "border-destructive focus-visible:ring-destructive" : undefined}
+          />
+          {errors.firstname && (
+            <p id="firstname-error" className="text-xs text-destructive">{errors.firstname}</p>
+          )}
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="lastname" className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Last name</Label>
@@ -68,12 +106,35 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-2">
         <Label htmlFor="email" className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Email*</Label>
-        <Input id="email" type="email" required value={form.email} onChange={handleChange("email")} autoComplete="email" />
+        <Input
+          id="email"
+          type="email"
+          required
+          value={form.email}
+          onChange={handleChange("email")}
+          autoComplete="email"
+          aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? "email-error" : undefined}
+          className={errors.email ? "border-destructive focus-visible:ring-destructive" : undefined}
+        />
+        {errors.email && <p id="email-error" className="text-xs text-destructive">{errors.email}</p>}
       </div>
 
       <div className="flex flex-col gap-2">
         <Label htmlFor="description" className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Your message*</Label>
-        <Textarea id="description" required rows={5} value={form.description} onChange={handleChange("description")} />
+        <Textarea
+          id="description"
+          required
+          rows={5}
+          value={form.description}
+          onChange={handleChange("description")}
+          aria-invalid={!!errors.description}
+          aria-describedby={errors.description ? "description-error" : undefined}
+          className={errors.description ? "border-destructive focus-visible:ring-destructive" : undefined}
+        />
+        {errors.description && (
+          <p id="description-error" className="text-xs text-destructive">{errors.description}</p>
+        )}
       </div>
 
       <Button type="submit" size="lg" disabled={submitting} className="mt-2 w-fit">
