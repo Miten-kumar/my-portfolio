@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
 import { GithubIcon, LinkedinIcon, TwitterIcon, InstagramIcon } from "@/components/icons/BrandIcons";
 import { site } from "@/data/site";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { PartnershipAnimation } from "@/components/contact/PartnershipAnimation";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/motion/Reveal";
 
@@ -21,7 +21,7 @@ export function ContactSection() {
       <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr]">
         <Reveal className="neu-raised flex flex-col gap-6 rounded-2xl p-6 sm:p-8">
           <div className="neu-inset relative aspect-[4/3] w-full overflow-hidden rounded-xl">
-            <Image src="/sidebar_images.png" alt="" fill sizes="400px" className="object-contain p-4" />
+            <PartnershipAnimation />
           </div>
 
           <div>
