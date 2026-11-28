@@ -48,6 +48,33 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "hikayat-dubai",
+    title: "Hikayat Dubai",
+    category: "Interactive Web Experience",
+    period: "2026",
+    role: "Independent design and development",
+    summary:
+      "A bilingual story of Dubai with an interactive timeline, a then-and-now comparison slider, and a guided visual presentation.",
+    problem:
+      "The experience needed to make a long timeline easy to explore on phones and desktops in both English and Arabic.",
+    solution:
+      "Built a responsive static site with right-to-left Arabic layouts, keyboard-accessible controls, and direct links to timeline milestones.",
+    outcome:
+      "Published a live demo on Netlify that opens directly at the 2017 milestone.",
+    tech: ["HTML", "CSS", "JavaScript", "Netlify"],
+    links: [
+      {
+        label: "Live demo",
+        href: "https://idyllic-crostata-20aa4a.netlify.app/?lang=en#journey-2017",
+      },
+      {
+        label: "Source",
+        href: "https://github.com/Miten-kumar/Hikayat-Dubai",
+      },
+    ],
+    featured: true,
+  },
+  {
     slug: "fintech-investment-platform",
     title: "Fintech Investment Platform",
     category: "Fintech / Web3",
