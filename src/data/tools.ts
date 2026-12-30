@@ -1,24 +1,44 @@
-export type Tool = { name: string; logo: string };
+import { Bot, DatabaseZap } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
-// Real logos already in /public, matched against skills.ts — a "tools I
-// actually use" grid rather than a generic logo wall.
+// Use `logo` for a product with its own mark, `icon` for a technique that has none.
+export type Tool = { name: string } & ({ logo: string; icon?: never } | { icon: LucideIcon; logo?: never });
+
+// Matched against skills.ts — a "tools I actually use" grid rather than a
+// generic logo wall. 30 tiles fill every row at 2, 3 and 6 columns.
 export const tools: Tool[] = [
-  { name: "JavaScript", logo: "/js.png" },
+  // AI
+  { name: "OpenAI API", logo: "/chatgpt.jpeg" },
+  { name: "Vertex AI Gemini", logo: "/tech/gemini.svg" },
+  { name: "Claude", logo: "/cluade.png" },
+  { name: "MCP Servers", logo: "/tech/mcp.svg" },
+  { name: "AI Agents", icon: Bot },
+  { name: "RAG", icon: DatabaseZap },
+  // Chat integrations, cloud and delivery
+  { name: "Slack Apps", logo: "/tech/slack.svg" },
+  { name: "Microsoft Teams", logo: "/tech/microsoft-teams.svg" },
+  { name: "AWS", logo: "/tech/aws.svg" },
+  { name: "Google Cloud", logo: "/tech/google-cloud.svg" },
+  { name: "Docker", logo: "/docker.png" },
+  { name: "GitHub Actions", logo: "/tech/github-actions.svg" },
+  // Languages and frontend
   { name: "TypeScript", logo: "/typescript.png" },
-  { name: "HTML", logo: "/html.png" },
-  { name: "CSS", logo: "/css-logo.png" },
+  { name: "JavaScript", logo: "/tech/javascript.svg" },
+  { name: "Python", logo: "/tech/python.svg" },
   { name: "React", logo: "/react.png" },
   { name: "Next.js", logo: "/nextjs.png" },
   { name: "Tailwind CSS", logo: "/taiwind.png" },
+  // Backend and data
   { name: "Node.js", logo: "/node-js.png" },
   { name: "NestJS", logo: "/Nest_js.png" },
   { name: "Express.js", logo: "/express.png" },
   { name: "GraphQL", logo: "/graphQl.png" },
+  { name: "PostgreSQL", logo: "/tech/postgresql.svg" },
   { name: "MongoDB", logo: "/mongodb.png" },
-  { name: "Docker", logo: "/docker.png" },
-  { name: "Git", logo: "/git.png" },
+  { name: "Redis", logo: "/tech/redis.svg" },
+  { name: "Supabase", logo: "/tech/supabase.svg" },
+  { name: "Auth0", logo: "/tech/auth0.svg" },
+  { name: "Vite", logo: "/tech/vite.svg" },
   { name: "Material UI", logo: "/material_ui.png" },
-  { name: "Postman", logo: "/postman.png" },
-  { name: "OpenAI API", logo: "/chatgpt.jpeg" },
-  { name: "Claude Code", logo: "/cluade.png" },
+  { name: "Git", logo: "/git.png" },
 ];

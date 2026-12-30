@@ -24,15 +24,17 @@ export const experience: ExperienceEntry[] = [
     project: "Enterprise Supplier Management Platform",
     current: true,
     summary:
-      "Own client features end-to-end — from requirement discussions and story breakdown through delivery — across a 30-module NestJS/MongoDB backend and React/Redux frontend serving 20+ branded, multi-tenant client deployments.",
+      "Own client features end-to-end — from requirements and system design through production support — on a multi-tenant B2B platform with a NestJS/MongoDB backend, a React/TypeScript frontend, and an AI assistant built on Vertex AI (Gemini) and MCP tools.",
     highlights: [
-      "Led development of the parent/child supplier hierarchy — a self-referencing data model with aggregation-based resolution and branding inheritance, ensuring correct tenant data isolation across client deployments",
-      "Engineered AI-powered features on OpenAI's API — survey-response summarization and structured JSON action-plan generation — with PII-safe prompt design blocking names, contact details, and account data from model output",
-      "Optimized system performance by identifying bottleneck queries and implementing Redis caching strategies, reducing API response times by 85–90% and lowering server load",
-      "Mentored 6 interns through onboarding, code reviews, and pairing; active participant in the team's peer-review culture with protected branches and CODEOWNERS enforcement",
-      "Broadened platform ownership: internationalization across 13 locales (i18next), bulk data-import reliability, and email-deliverability visibility in evaluation dashboards",
+      "Built the Slack and Microsoft Teams integrations for the platform's AI assistant — workspace connection, account linking, a Slack slash command and Home tab, and replies formatted for each app — so users get answers without leaving chat",
+      "Added per-client LLM providers with a bring-your-own-key option, so each client can run the assistant on its own AI account and control its own billing",
+      "Own the AI summary and action-plan service on OpenAI — JSON-schema structured outputs, a concurrency limiter, retries and response caching to cut cost, with PII-safe prompt design",
+      "Cut API payloads by ~90% and brought the slowest endpoints from ~9s to milliseconds across 20+ high-traffic endpoints, and rebuilt the Redis caching layer to eliminate stale-data bugs",
+      "Re-engineered Auth0 bulk user import with tuned batching and concurrency — from ~1,000 users in 8–9 minutes to 4,000–5,000 in 1–2 minutes",
+      "Led development of the parent/child supplier hierarchy — a self-referencing data model with branding inheritance and correct tenant isolation across 20+ branded client deployments",
+      "Led an upgrade of 91 npm packages and Node.js 18 to 22 in two weeks with zero regressions; shipped 100+ client-facing features and mentor junior engineers",
     ],
-    tech: ["React", "Redux", "TypeScript", "NestJS", "MongoDB", "Mongoose/Typegoose", "Redis", "Bull Queue", "OpenAI API", "Auth0", "GCP"],
+    tech: ["React", "TypeScript", "NestJS", "MongoDB", "Redis", "Bull Queue", "Vertex AI Gemini", "OpenAI API", "Claude", "MCP", "Slack API", "Microsoft Teams", "Auth0", "GCP"],
     writing: [
       {
         title: "Taming the Bill: Strategies for Optimizing Infrastructure Costs in the Age of AI",
@@ -74,3 +76,8 @@ export const education = {
   period: "2019 — 2023",
   detail: "CGPA 8.51 / 10",
 };
+
+export const certifications = [
+  { name: "AWS Certified Developer – Associate", issuer: "Amazon Web Services", period: "2026" },
+  { name: "Certified RAG & Agentic AI Engineer", issuer: "Aspire SoftServ", period: "Sep 2026" },
+];
