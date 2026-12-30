@@ -8,6 +8,7 @@ import { site } from "@/data/site";
 import { about } from "@/data/about";
 import { Button } from "@/components/ui/button";
 import { TypedRole } from "@/components/hero/TypedRole";
+import { cn } from "@/lib/utils";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const roles = [
@@ -25,7 +26,7 @@ const socials = [
 
 const skillMarks = [
   { src: "/react.png", alt: "React" },
-  { src: "/nextjs.png", alt: "Next.js" },
+  { src: "/nextjs.png", alt: "Next.js", invertOnDark: true },
   { src: "/Nest_js.png", alt: "NestJS" },
   { src: "/node-js.png", alt: "Node.js" },
 ];
@@ -36,7 +37,7 @@ export function Hero() {
   return (
     <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden pt-28 pb-16">
       <div
-        className="pointer-events-none absolute inset-0 bg-dot-neutral-900/[0.05]"
+        className="pointer-events-none absolute inset-0 bg-dot-neutral-900/[0.05] dark:bg-dot-white/[0.07]"
         style={{ maskImage: "radial-gradient(ellipse at center, black 40%, transparent 75%)" }}
         aria-hidden
       />
@@ -101,7 +102,7 @@ export function Hero() {
               <div className="flex items-center gap-3">
                 {skillMarks.map((mark) => (
                   <span key={mark.alt} className="icon-tile h-11 w-11 rounded-xl p-2" title={mark.alt}>
-                    <Image src={mark.src} alt={mark.alt} width={24} height={24} className="h-full w-full object-contain" />
+                    <Image src={mark.src} alt={mark.alt} width={24} height={24} className={cn("h-full w-full object-contain", mark.invertOnDark && "dark:invert")} />
                   </span>
                 ))}
               </div>
@@ -127,7 +128,18 @@ export function Hero() {
               fill
               priority
               sizes="(min-width: 1024px) 460px, 95vw"
-              className="object-contain object-bottom"
+              className="object-contain object-bottom dark:hidden"
+            />
+            {/* my-image.png has a light backdrop baked in, so dark mode uses a cutout. */}
+            <Image
+              src="/my-image-cutout.webp"
+              alt={site.name}
+              fill
+              // Loaded up front so it is ready the moment the theme switches.
+              loading="eager"
+              sizes="(min-width: 1024px) 460px, 95vw"
+              className="hidden object-contain object-bottom dark:block"
+              style={{ maskImage: "linear-gradient(to bottom, black 84%, transparent 96%)" }}
             />
           </div>
         </motion.div>

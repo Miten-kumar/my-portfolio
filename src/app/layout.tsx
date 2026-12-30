@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import { site } from "@/data/site";
+import { THEME_COLORS, themeScript } from "@/lib/theme";
 import { NotificationProvider } from "@/components/provider/NotificationContext";
 import { Navbar } from "@/components/layout/Navbar";
 
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: THEME_COLORS.light,
   width: "device-width",
   initialScale: 1,
 };
@@ -68,7 +69,12 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${bodyFont.variable} ${monoFont.variable}`}
+      // themeScript may add "dark" before React hydrates.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="font-sans">
         <NotificationProvider>
           <Navbar />

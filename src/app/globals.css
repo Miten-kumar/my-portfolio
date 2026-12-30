@@ -85,6 +85,43 @@ html {
 
     --radius: 1rem;
   }
+
+  /* Black surface, white text, same Signal Red. The neumorphic pair becomes a
+     faint grey highlight and a true black shadow. */
+  .dark {
+    color-scheme: dark;
+
+    --background: 240 6% 7%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 6% 7%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 6% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 347 92% 60%;
+
+    --secondary: 240 5% 13%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 5% 13%;
+    --muted-foreground: 240 5% 70%;
+
+    --accent: 240 5% 13%;
+    --accent-foreground: 0 0% 98%;
+
+    --success: 142 60% 50%;
+
+    --border: 240 5% 18%;
+    --input: 240 5% 18%;
+    --ring: 347 92% 60%;
+
+    --copper: 347 75% 70%;
+
+    --neu-light: 240 5% 17%;
+    --neu-dark: 0 0% 0%;
+  }
 }
 
 @layer base {
@@ -313,6 +350,89 @@ html {
 .rn-service:focus-within .rn-service-readmore {
   opacity: 1;
   transform: translateY(0);
+}
+
+/*
+  Theme switch (ThemeToggle.tsx): a sun that falls asleep as a moon. Every part
+  is driven by the .dark class; the springy curve gives the parts their bounce.
+*/
+.theme-toggle {
+  --tt-ink: #2a1016;
+  --tt-spring: cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+
+.theme-toggle svg {
+  transition: transform 0.6s var(--tt-spring);
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+.theme-toggle:active svg {
+  transform: scale(0.8);
+}
+
+.dark .theme-toggle:hover svg {
+  transform: rotate(10deg) scale(1.1);
+}
+
+.theme-toggle svg > * {
+  transform-origin: 24px 25px;
+  transition:
+    transform 0.7s var(--tt-spring),
+    opacity 0.3s ease,
+    fill 0.5s ease;
+}
+
+.tt-rays { stroke: #ffb020; }
+.tt-head { fill: #ffc53d; }
+.tt-stars { fill: hsl(var(--primary)); opacity: 0; transform: scale(0) rotate(-90deg); }
+.tt-eyes-open { fill: var(--tt-ink); }
+.tt-glint { fill: #fff; }
+.tt-eyes-closed { stroke: var(--tt-ink); opacity: 0; }
+.tt-cheeks { fill: hsl(var(--primary) / 0.55); }
+.tt-mouth { stroke: var(--tt-ink); }
+.tt-cap { opacity: 0; transform: translateY(-22px) rotate(35deg); }
+.tt-cap-red { fill: hsl(var(--primary)); }
+.tt-cap-stripe { stroke: #fff; }
+.tt-cap-star { fill: #ffc53d; }
+
+.dark .tt-rays { opacity: 0; transform: rotate(135deg) scale(0.4); }
+.dark .tt-head { fill: #f4f1ea; }
+.dark .tt-stars { opacity: 1; transform: none; transition-delay: 0.3s; animation: tt-twinkle 2.4s ease-in-out 1s infinite; }
+.dark .tt-eyes-open { opacity: 0; transform: scaleY(0.1); }
+.dark .tt-eyes-closed { opacity: 1; }
+.dark .tt-mouth { transform: scale(0.6); transform-origin: 24px 30px; }
+.dark .tt-cap { opacity: 1; transform: none; transition-delay: 0.15s; }
+
+@keyframes tt-twinkle {
+  50% { opacity: 0.35; }
+}
+
+/* The new theme is revealed by a growing circle (animated in ThemeToggle.tsx).
+   Other transitions are paused so the page changes colour in one step. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-switching *:not(.theme-toggle, .theme-toggle *) {
+  transition: none !important;
+}
+
+/* Lift the mascot above the reveal so its own animation stays visible. */
+.theme-switching .theme-toggle {
+  view-transition-name: theme-toggle;
+}
+
+::view-transition-old(theme-toggle) {
+  display: none;
+}
+
+::view-transition-new(theme-toggle) {
+  animation: none;
 }
 
 /* Toast styling aligned to the dark token system (react-toastify, used by the contact form) */

@@ -7,6 +7,7 @@ import { cn, scrollToTop } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { MobileNav } from "@/components/layout/MobileNav";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 // "Home" is a same-page scroll-to-top, not a "/#top" hash - so it needs its
 // own section id ("top", matching Hero's id) since its href is just "/".
@@ -43,15 +44,18 @@ export function Navbar() {
       )}
     >
       <nav className="section flex items-center justify-between" aria-label="Primary">
-        <a
-          href="/"
-          onClick={scrollToTop}
-          className="text-base font-semibold uppercase tracking-[0.15em] text-foreground"
-        >
-          Miten
-        </a>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <a
+            href="/"
+            onClick={scrollToTop}
+            className="text-base font-semibold uppercase tracking-[0.15em] text-foreground"
+          >
+            Miten
+          </a>
+        </div>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {site.nav.map((item) => {
             const isActive = activeId === sectionIdFor(item.href);
             return (
@@ -73,7 +77,7 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Button asChild size="sm">
             <a href={site.resumeUrl} download>
               Resume <Download className="h-3.5 w-3.5" aria-hidden />
