@@ -73,6 +73,31 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "git-gardener",
+    title: "Git Gardener",
+    category: "Developer Tooling",
+    period: "2026",
+    role: "Independent design and development",
+    summary:
+      "A tool that checks the health of a Git repository, explains every branch, and safely cleans up the ones that are no longer needed. It has a command line and an interactive 3D dashboard.",
+    problem:
+      "Repositories collect old branches. Deleting them is risky, because Git does not recognise work that was squash-merged or rebased, so nobody knows what is safe.",
+    solution:
+      "Git Gardener compares the exact changes on each branch with the main branch and marks it Keep, Review or Safe to delete, with the reason. Nothing is deleted without approval, and a fresh scan checks the result afterwards. The 3D tree is built with plain WebGL 2, without any 3D library.",
+    outcome:
+      "Cut the scan of 1,500 branches from 47 to about 11 seconds, with 79 automated tests that run against real temporary Git repositories. The online demo runs the real dashboard in the browser, with no server.",
+    // The card shows the first four entries.
+    tech: ["Python", "Git", "JavaScript", "WebGL 2", "HTML", "CSS", "GitHub CLI"],
+    image: "/git-gardener.png",
+    imageAlt: "Git Gardener dashboard comparing a repository's 3D branch tree before and after cleanup",
+    imagePosition: "left",
+    links: [
+      { label: "Live demo", href: "https://git-gardener-bice.vercel.app" },
+      { label: "GitHub", href: "https://github.com/Miten-kumar/git-gardener" },
+    ],
+    featured: true,
+  },
+  {
     slug: "hikayat-dubai",
     title: "Hikayat Dubai",
     category: "Interactive Web Experience",
