@@ -48,6 +48,31 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "franchise-dekho",
+    title: "FranchiseDekho: Franchise Discovery Platform for India",
+    category: "Full-Stack Platform",
+    period: "2026",
+    role: "Independent design and development",
+    summary:
+      "A full-stack platform for finding, researching and comparing franchise brands across India, with 3,000+ published brand profiles. Visitors can filter by budget, city and category, compare up to three brands, and check a franchise offer for warning signs. An automated collector finds new brands and checks details on their own websites.",
+    problem:
+      "Franchise information in India is scattered, and it is hard to tell which claims are documented.",
+    solution:
+      "Built a directory where every published profile cites a source, missing details are marked \"Not documented\", and brands are labelled verified or unverified. A background collector respects robots.txt and site terms, removes duplicates and re-checks sources before publishing. In the offer checker, the model can only point to lines in the visitor's text: each quote is checked against that text, and rule-based checks still work when AI is off.",
+    outcome:
+      "Live with 3,000+ sourced brand profiles, side-by-side comparison, an investment calculator, and a franchise advisor that takes plain-language requests in English, Hindi or Gujarati.",
+    // The card shows the first four entries.
+    tech: ["Next.js", "TypeScript", "Supabase (PostgreSQL, Auth)", "OpenAI API", "React", "Tailwind CSS", "Node.js", "Vercel"],
+    image: "/franchise-dekho.png",
+    imageAlt: "FranchiseDekho homepage with franchise search, brand counts and categories",
+    imagePosition: "left",
+    links: [
+      { label: "Live site", href: "https://franchise-atlas-ashen.vercel.app" },
+      { label: "GitHub", href: "https://github.com/Miten-kumar/franchise-atlas" },
+    ],
+    featured: true,
+  },
+  {
     slug: "hikayat-dubai",
     title: "Hikayat Dubai",
     category: "Interactive Web Experience",
@@ -62,6 +87,9 @@ export const projects: Project[] = [
     outcome:
       "Published a live demo on Netlify that opens directly at the 2017 milestone.",
     tech: ["HTML", "CSS", "JavaScript", "Netlify"],
+    image: "/hikayat-dubai.png",
+    imageAlt: "Hikayat Dubai homepage with an illustrated portrait, a falcon and the Dubai skyline",
+    imagePosition: "left",
     links: [
       {
         label: "Live demo",
