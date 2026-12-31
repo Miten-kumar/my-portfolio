@@ -1,4 +1,4 @@
-import { Boxes, Cpu, Gauge, Layers, ShieldCheck, Workflow } from "lucide-react";
+import { Bot, Boxes, Gauge, Layers, ShieldCheck, Workflow } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 export type Feature = {
@@ -11,39 +11,39 @@ export type Feature = {
 // not generic template copy.
 export const features: Feature[] = [
   {
+    icon: Bot,
+    title: "AI Assistants & Agents",
+    description:
+      "Assistants on Gemini and OpenAI that work with real product data through MCP tools, and reach users in Slack and Microsoft Teams.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Reliable LLM Features",
+    description:
+      "JSON-schema outputs, PII-safe prompts, retries, caching and concurrency limits, so AI features stay accurate, private and affordable.",
+  },
+  {
     icon: Layers,
     title: "Full-Stack Development",
     description:
-      "React and Next.js on the front end, NestJS and Node.js on the back — typed end to end, one contract driving both sides.",
+      "React and Next.js on the front end, NestJS, Express and Python on the back end, typed from the database to the UI.",
   },
   {
     icon: Boxes,
-    title: "Multi-Tenant Architecture",
+    title: "Multi-Tenant SaaS",
     description:
-      "Self-referencing data models, branding inheritance, and tenant isolation — built for 20+ branded client deployments on one codebase.",
-  },
-  {
-    icon: Cpu,
-    title: "AI Engineering",
-    description:
-      "Production OpenAI integrations — survey summarization, structured JSON generation — with PII-safe prompt design by default.",
+      "Tenant isolation, role-based access, supplier hierarchies and branding inheritance across 20+ client deployments on one codebase.",
   },
   {
     icon: Gauge,
     title: "Performance & Caching",
     description:
-      "Finding the bottleneck query, not guessing. Redis caching strategy cut API response times 85–90% on a live platform.",
+      "Cut API payloads by ~90% and the slowest endpoints from ~9 seconds to milliseconds, and rebuilt the Redis caching layer.",
   },
   {
     icon: Workflow,
-    title: "APIs & Backend Systems",
+    title: "Cloud & Delivery",
     description:
-      "REST and GraphQL services, Bull queues, and Socket.IO — designed for correctness under real production load.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "DevOps & Cloud",
-    description:
-      "Docker, GitHub Actions, GCP and AWS deployments — shipped for real users, not left running as a local demo.",
+      "Docker, GitHub Actions, Google Cloud and AWS, with background jobs on Bull queues and Cloud Tasks.",
   },
 ];

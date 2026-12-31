@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useNotification } from "@/components/provider/NotificationContext";
+import { CONTACT_LIMITS, EMAIL_REGEX } from "@/lib/contact";
 
 type FormState = {
   firstname: string;
@@ -18,7 +19,6 @@ type FormState = {
 type FormErrors = Partial<Record<keyof FormState, string>>;
 
 const initialState: FormState = { firstname: "", lastname: "", email: "", description: "" };
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validate(form: FormState): FormErrors {
   const errors: FormErrors = {};
@@ -38,6 +38,8 @@ export function ContactForm() {
   const [form, setForm] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  // Hidden from people; only bots fill it in.
+  const [website, setWebsite] = useState("");
 
   const handleChange = (field: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [field]: e.target.value }));
@@ -64,12 +66,17 @@ export function ContactForm() {
           lastname: form.lastname.trim(),
           email: form.email.trim(),
           description: form.description.trim(),
+          website,
         }),
       });
 
-      if (!res.ok) throw new Error("Request failed");
+      if (!res.ok) {
+        const body = await res.json().catch(() => null);
+        notify(body?.error ?? "Something went wrong sending that. Please try again.", "error");
+        return;
+      }
 
-      notify("Message sent — I'll get back to you within 24 hours.", "success");
+      notify("Message sent — I'll get back to you within 1–2 business days.", "success");
       setForm(initialState);
       setErrors({});
     } catch {
@@ -81,11 +88,16 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
+      <div className="hidden" aria-hidden>
+        <label htmlFor="website">Leave this empty</label>
+        <input id="website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+      </div>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <Label htmlFor="firstname" className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Your name*</Label>
+          <Label htmlFor="firstname" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Your name*</Label>
           <Input
             id="firstname"
+            maxLength={CONTACT_LIMITS.firstname}
             required
             value={form.firstname}
             onChange={handleChange("firstname")}
@@ -99,15 +111,16 @@ export function ContactForm() {
           )}
         </div>
         <div className="flex flex-col gap-2">
-          <Label htmlFor="lastname" className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Last name</Label>
-          <Input id="lastname" value={form.lastname} onChange={handleChange("lastname")} autoComplete="family-name" />
+          <Label htmlFor="lastname" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Last name</Label>
+          <Input id="lastname" maxLength={CONTACT_LIMITS.lastname} value={form.lastname} onChange={handleChange("lastname")} autoComplete="family-name" />
         </div>
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor="email" className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Email*</Label>
+        <Label htmlFor="email" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Email*</Label>
         <Input
           id="email"
+          maxLength={CONTACT_LIMITS.email}
           type="email"
           required
           value={form.email}
@@ -121,9 +134,10 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor="description" className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Your message*</Label>
+        <Label htmlFor="description" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Your message*</Label>
         <Textarea
           id="description"
+          maxLength={CONTACT_LIMITS.description}
           required
           rows={5}
           value={form.description}

@@ -49,8 +49,9 @@ html {
 
     /* Signal Red - primary brand/action color, per the Inbio neumorphism
        reference (rainbowit.net/html/inbio): a warm pink-red against a
-       soft off-white neumorphic surface. */
-    --primary: 347 90% 56%;
+       soft off-white neumorphic surface.
+       Dark enough for small text on this surface (WCAG AA, 4.5:1). */
+    --primary: 347 84% 43%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 220 18% 89%;
@@ -70,7 +71,7 @@ html {
 
     --border: 220 15% 84%;
     --input: 220 15% 84%;
-    --ring: 347 90% 56%;
+    --ring: 347 84% 43%;
 
     /* Rose - rare secondary accent (index numerals, quiet emphasis), a
        darker step off the primary red so it never competes with it. */
@@ -208,7 +209,7 @@ html {
   }
 
   .section-y {
-    @apply py-20 sm:py-28 lg:py-36;
+    @apply py-14 sm:py-28 lg:py-36;
   }
 
   /*
@@ -302,7 +303,7 @@ html {
   inset: 0;
   z-index: 0;
   border-radius: inherit;
-  background: linear-gradient(to bottom right, hsl(347 91% 58%), hsl(347 88% 40%));
+  background: linear-gradient(to bottom right, hsl(347 88% 48%), hsl(347 88% 36%));
   opacity: 0;
   transition: opacity 0.5s ease-in-out;
 }

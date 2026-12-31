@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Miten Patel: portfolio
 
-## Getting Started
+My personal site: AI and full-stack work, project pages, resume, certificates, articles and a contact form.
 
-First, run the development server:
+[![Portfolio homepage in the light theme, and a project page on a phone in the dark theme](docs/cover.png)](https://my-portfolio-two-tawny-14.vercel.app)
+
+**Live:** https://my-portfolio-two-tawny-14.vercel.app
+
+## Built with
+
+- Next.js 14 (App Router), React 18 and TypeScript
+- Tailwind CSS and Framer Motion, with a light and a dark theme
+- MongoDB (Mongoose) and Nodemailer for the contact form
+- Vercel for hosting and analytics
+
+## Run locally
+
+Use Node.js 18.17 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Every page works without any setup. Only sending the contact form needs these values in `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | What it is |
+|---|---|
+| `MONGODB_URI` | MongoDB connection string |
+| `EMAIL_USER` | Mailbox that sends and receives the messages |
+| `EMAIL_PASS` | App password for that mailbox |
+| `EMAIL_HOST`, `EMAIL_PORT` | Optional. Default: `smtp.gmail.com` and `587` |
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Update the content
 
-## Learn More
+All text lives in `src/data`, so most changes need no component edits.
 
-To learn more about Next.js, take a look at the following resources:
+| File | What it holds |
+|---|---|
+| `site.ts` | Name, site address, contact details and social links |
+| `about.ts` | Hero introduction and about text |
+| `projects.ts` | Project cards and their detail pages |
+| `experience.ts` | Jobs, education, certifications and articles |
+| `skills.ts`, `tools.ts` | Skills and the tech grid |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The resume is `public/Miten_Resume.pdf`. Replace the file and keep the name.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Contact form
 
-## Deploy on Vercel
+Messages go only to the site owner, as plain text. The API checks and limits every field, ignores bots through a hidden field, and allows three messages per sender per hour.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Check before deploying
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+```bash
+npm run lint
+npm run build
+```

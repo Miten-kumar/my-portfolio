@@ -7,8 +7,8 @@ export function ToolTile({ tool }: { tool: Tool }) {
   const Icon = tool.icon;
 
   return (
-    <StaggerItem className="neu-raised group flex flex-col items-center gap-4 rounded-2xl p-6 text-center transition-shadow duration-normal hover:neu-inset">
-      <span className="neu-raised-sm flex h-14 w-14 items-center justify-center rounded-2xl p-3">
+    <StaggerItem className="neu-raised group flex flex-col items-center gap-2.5 rounded-2xl px-2 py-4 text-center sm:gap-4 sm:p-6 transition-shadow duration-normal hover:neu-inset">
+      <span className="neu-raised-sm flex h-11 w-11 items-center justify-center rounded-xl p-2.5 sm:h-14 sm:w-14 sm:rounded-2xl sm:p-3">
         {Icon ? (
           <Icon className="h-full w-full text-primary" aria-hidden />
         ) : (
@@ -22,7 +22,7 @@ export function ToolTile({ tool }: { tool: Tool }) {
           />
         )}
       </span>
-      <span className="text-sm font-medium text-foreground/85">{tool.name}</span>
+      <span className="text-xs font-medium sm:text-sm text-foreground/85">{tool.name}</span>
     </StaggerItem>
   );
 }

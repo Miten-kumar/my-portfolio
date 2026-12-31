@@ -16,7 +16,7 @@ const socials = [
 export function ContactSection() {
   return (
     <section id="contact" className="section section-y scroll-mt-24">
-      <SectionHeading index="06" eyebrow="Contact" title="Contact With Me" />
+      <SectionHeading index="07" eyebrow="Contact" title="Contact Me" />
 
       <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr]">
         <Reveal className="neu-raised flex flex-col gap-6 rounded-2xl p-6 sm:p-8">
@@ -25,7 +25,7 @@ export function ContactSection() {
           </div>
 
           <div>
-            <h4>{site.name}</h4>
+            <h3 className="text-lg sm:text-lg">{site.name}</h3>
             <p className="mt-1 text-sm text-foreground/80">{site.role}</p>
           </div>
 
@@ -45,8 +45,8 @@ export function ContactSection() {
           </ul>
 
           <div>
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-              Find with me
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              Find me on
             </p>
             <div className="flex items-center gap-3">
               {socials.map(({ href, label, Icon }) => (

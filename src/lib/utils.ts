@@ -5,9 +5,18 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-// Used on "Home"/logo links: href stays "/" (never "/#top") while still
-// smooth-scrolling to the top of the current page instead of reloading it.
 export function scrollToTop(e: { preventDefault: () => void }) {
   e.preventDefault();
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// For "Home" and logo links: on the homepage they scroll up instead of
+// reloading it, and on every other page they open the homepage as usual.
+export function goHome(e: { preventDefault: () => void }) {
+  if (window.location.pathname === "/") scrollToTop(e);
+}
+
+// The section a nav link points to. "Home" is the hero, whose id is "top".
+export function sectionIdFor(href: string) {
+  return href.split("#")[1] ?? "top";
 }

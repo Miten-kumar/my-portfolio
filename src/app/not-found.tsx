@@ -12,7 +12,7 @@ const socials = [
 
 export default function NotFound() {
   return (
-    <main className="section flex min-h-[100svh] flex-col items-center justify-center gap-10 pt-24 text-center sm:flex-row sm:gap-16 sm:text-left">
+    <main id="main" className="section flex min-h-[100svh] flex-col items-center justify-center gap-10 pt-24 text-center sm:flex-row sm:gap-16 sm:text-left">
       <Image
         src="/not_found.png"
         alt=""

@@ -3,11 +3,19 @@ export type Project = {
   title: string;
   category: string;
   period: string;
+  // Shows an "In progress" label on the card.
+  inProgress?: boolean;
   role: string;
+  // One short line for the card. Keep it under 100 characters so that every
+  // closed card has the same height.
+  brief: string;
+  // The opening paragraph of the project page.
   summary: string;
   problem: string;
   solution: string;
   outcome: string;
+  // The first three show when a card is opened; the project page lists all.
+  highlights: string[];
   tech: string[];
   image?: string;
   imageAlt?: string;
@@ -15,53 +23,75 @@ export type Project = {
   // of a wide frame - "left" keeps that in an object-cover crop instead of
   // the default center crop slicing the title in half.
   imagePosition?: "left" | "center";
+  // Headline results, shown on the featured card only.
+  metrics?: { value: string; label: string }[];
   links: { label: string; href: string }[];
+  // The code is private: the card points to the contact form instead.
+  privateSource?: boolean;
+  // The featured project gets a full-width card.
   featured: boolean;
 };
 
-// Real projects only — transcribed from the previous ProjectSectionDemo.tsx
-// and reconciled with the professional work already documented in
-// experience.ts. Order below is deliberate (enterprise supplier platform
-// first, most recent client tooling last), not derived from `featured`.
-// Client/product names are kept generic by design — no disclosure of the
-// underlying company products.
+// Real projects only. Order is deliberate: the main client platform first,
+// then the strongest AI and full-stack work. One featured card plus six
+// regular cards fills every row at 1, 2 and 3 columns.
 export const projects: Project[] = [
   {
-    slug: "enterprise-supplier-management-platform",
-    title: "Enterprise Supplier Management Platform",
-    category: "Enterprise SaaS",
-    period: "Feb 2023 — Present",
+    slug: "supplyhive",
+    title: "SupplyHive: Supplier Performance Management Platform",
+    category: "AI + Enterprise SaaS",
+    period: "2025 — Present",
     role: "Software Engineer, Aspire SoftServ",
+    brief: "An AI assistant and SaaS platform that enterprises use to score and improve their suppliers.",
     summary:
-      "A B2B Supplier Performance Management platform — a 30-module NestJS/MongoDB backend and React/Redux frontend serving 20+ branded, multi-tenant client deployments.",
+      "A B2B platform that enterprises use to score, review and improve their suppliers. I built its AI assistant on Gemini with MCP tools and brought it into Slack and Microsoft Teams, and I own the AI service that turns survey responses into summaries and action plans.",
     problem:
-      "A multi-tenant enterprise SaaS platform where every client gets a branded deployment, suppliers form real parent/child hierarchies, and survey data needs AI-assisted summarization — without leaking any client's data into another's, or any PII into a model prompt.",
+      "Every client gets a branded deployment, suppliers form parent/child hierarchies, and AI features have to work on real client data without leaking it to another tenant or sending personal data to a model.",
     solution:
-      "Led development of a self-referencing parent/child supplier hierarchy with aggregation-based resolution and branding inheritance for correct tenant isolation, and engineered OpenAI-powered features — survey-response summarization and structured JSON action-plan generation — with PII-safe prompt design that blocks names, contact details, and account data from ever reaching the model.",
+      "Built a Python assistant on Vertex AI (Gemini) with a custom MCP server for product data and actions, per-client LLM providers with bring-your-own-key, and an OpenAI service with JSON-schema outputs and PII-safe prompts. Led the parent/child supplier hierarchy with tenant isolation.",
     outcome:
-      "Cut API response times by 85–90% by identifying bottleneck queries and implementing Redis caching. Also mentored 6 interns and helped ship internationalization across 13 locales — the ownership grew well past just shipping features.",
-    tech: ["React", "Redux", "TypeScript", "NestJS", "MongoDB", "Mongoose/Typegoose", "Redis", "Bull Queue", "OpenAI API", "Auth0", "GCP"],
+      "Cut API payloads by ~90% and the slowest endpoints from ~9 seconds to milliseconds, across 20+ branded client deployments.",
+    highlights: [
+      "Assistant that works inside Slack and Microsoft Teams, backed by a custom MCP server",
+      "Each client can connect its own AI provider account and control its own billing",
+      "Survey summaries and action plans with JSON-schema outputs and PII-safe prompts",
+      "Parent/child supplier hierarchy with branding inheritance and tenant isolation",
+    ],
+    tech: ["Python", "Vertex AI Gemini", "MCP", "OpenAI API", "NestJS", "React", "TypeScript", "MongoDB", "Redis", "Slack API", "Microsoft Teams", "Auth0", "GCP"],
     image: "/enterprise-supplier-platform.png",
-    imageAlt: "Enterprise Supplier Management Platform marketing site",
+    imageAlt: "SupplyHive public website",
     imagePosition: "left",
-    links: [],
+    metrics: [
+      { value: "~9s to ms", label: "slowest endpoints" },
+      { value: "~90%", label: "smaller API payloads" },
+      { value: "20+", label: "client deployments" },
+    ],
+    links: [{ label: "Product website", href: "https://supplyhive.com" }],
     featured: true,
   },
   {
     slug: "franchise-dekho",
+    inProgress: true,
     title: "FranchiseDekho: Franchise Discovery Platform for India",
     category: "Full-Stack Platform",
     period: "2026",
     role: "Independent design and development",
+    brief: "Find and compare franchises in India, with 3,000+ brand profiles and an AI offer checker.",
     summary:
-      "A full-stack platform for finding, researching and comparing franchise brands across India, with 3,000+ published brand profiles. Visitors can filter by budget, city and category, compare up to three brands, and check a franchise offer for warning signs. An automated collector finds new brands and checks details on their own websites.",
+      "A live platform to find and compare franchises in India, with 3,000+ published brand profiles. An AI offer checker flags warning signs and quotes the exact line it relies on, and an automated pipeline finds, verifies and de-duplicates brand data.",
     problem:
       "Franchise information in India is scattered, and it is hard to tell which claims are documented.",
     solution:
       "Built a directory where every published profile cites a source, missing details are marked \"Not documented\", and brands are labelled verified or unverified. A background collector respects robots.txt and site terms, removes duplicates and re-checks sources before publishing. In the offer checker, the model can only point to lines in the visitor's text: each quote is checked against that text, and rule-based checks still work when AI is off.",
     outcome:
       "Live with 3,000+ sourced brand profiles, side-by-side comparison, an investment calculator, and a franchise advisor that takes plain-language requests in English, Hindi or Gujarati.",
-    // The card shows the first four entries.
+    highlights: [
+      "AI offer checker that flags warning signs and quotes the exact line it relies on",
+      "Franchise advisor that understands plain requests in English, Hindi or Gujarati",
+      "Side-by-side brand comparison and an investment calculator",
+      "Automated pipeline that finds, verifies and de-duplicates brand data",
+      "Admin area where drafts and their sources are reviewed before publishing",
+    ],
     tech: ["Next.js", "TypeScript", "Supabase (PostgreSQL, Auth)", "OpenAI API", "React", "Tailwind CSS", "Node.js", "Vercel"],
     image: "/franchise-dekho.png",
     imageAlt: "FranchiseDekho homepage with franchise search, brand counts and categories",
@@ -70,23 +100,31 @@ export const projects: Project[] = [
       { label: "Live site", href: "https://franchise-atlas-ashen.vercel.app" },
       { label: "GitHub", href: "https://github.com/Miten-kumar/franchise-atlas" },
     ],
-    featured: true,
+    featured: false,
   },
   {
     slug: "git-gardener",
+    inProgress: true,
     title: "Git Gardener",
     category: "Developer Tooling",
     period: "2026",
     role: "Independent design and development",
+    brief: "Explains every branch in a Git repository and safely removes the ones you no longer need.",
     summary:
-      "A tool that checks the health of a Git repository, explains every branch, and safely cleans up the ones that are no longer needed. It has a command line and an interactive 3D dashboard.",
+      "A tool that explains every branch in a Git repository and safely removes the ones no longer needed. It spots squash-merged and rebased work that Git misses, and shows the result as an interactive 3D tree.",
     problem:
       "Repositories collect old branches. Deleting them is risky, because Git does not recognise work that was squash-merged or rebased, so nobody knows what is safe.",
     solution:
       "Git Gardener compares the exact changes on each branch with the main branch and marks it Keep, Review or Safe to delete, with the reason. Nothing is deleted without approval, and a fresh scan checks the result afterwards. The 3D tree is built with plain WebGL 2, without any 3D library.",
     outcome:
-      "Cut the scan of 1,500 branches from 47 to about 11 seconds, with 79 automated tests that run against real temporary Git repositories. The online demo runs the real dashboard in the browser, with no server.",
-    // The card shows the first four entries.
+      "Cut the scan of 1,500 branches from 47 to about 11 seconds, with 98 automated tests that run against real temporary Git repositories. The online demo runs the real dashboard in the browser, with no server.",
+    highlights: [
+      "Finds squash merges, rebase merges and cherry-picks that Git itself misses",
+      "Marks each branch Keep, Review or Safe to delete, and gives the reason",
+      "Shows a dry run before deleting, and one undo command brings branches back",
+      "Needs no extra packages: one Python file and one page drawn with plain WebGL 2",
+      "Always keeps a branch that has an open or draft pull request",
+    ],
     tech: ["Python", "Git", "JavaScript", "WebGL 2", "HTML", "CSS", "GitHub CLI"],
     image: "/git-gardener.png",
     imageAlt: "Git Gardener dashboard comparing a repository's 3D branch tree before and after cleanup",
@@ -95,7 +133,91 @@ export const projects: Project[] = [
       { label: "Live demo", href: "https://git-gardener-bice.vercel.app" },
       { label: "GitHub", href: "https://github.com/Miten-kumar/git-gardener" },
     ],
-    featured: true,
+    featured: false,
+  },
+  {
+    slug: "umbrella",
+    inProgress: true,
+    title: "Umbrella: Pharma Quality & Compliance Platform",
+    category: "Multi-Tenant SaaS",
+    period: "2026 — Present",
+    role: "Full-stack engineer",
+    brief: "One platform for pharma compliance and lab work, built on Node.js microservices and React.",
+    summary:
+      "One platform for pharma compliance and lab work, built on Node.js microservices with a React frontend. The GxP and lab management (LIMS) services are open, and four more are planned. I built the LIMS backend with role-based access and a full audit history.",
+    problem:
+      "Pharma labs must be able to show who changed what and when, across sample, test and result records.",
+    solution:
+      "Built the LIMS backend on PostgreSQL and Sequelize with consistent REST contracts for create, update, soft-delete, restore and audit history, plus role-based access control.",
+    outcome:
+      "Deployed on EC2 with Docker Compose behind Nginx, and architected for millions of records per module.",
+    highlights: [
+      "Lab records with create, update, soft-delete, restore and a full audit history",
+      "Role-based access control across the lab management (LIMS) backend",
+      "Separate GxP and LIMS services, with four more services planned",
+      "Runs on AWS EC2 with Docker Compose behind Nginx",
+    ],
+    tech: ["Node.js", "TypeScript", "PostgreSQL", "React", "Express.js", "Sequelize", "Docker", "Nginx"],
+    image: "/umbrella.png",
+    imageAlt: "Umbrella dashboard listing its GxP, LIMS, QMS, ERP, MES and CSV services",
+    imagePosition: "left",
+    links: [],
+    featured: false,
+  },
+  {
+    slug: "kundli-report-generator",
+    title: "Project Kundal",
+    category: "AI Engineering",
+    period: "2026",
+    role: "Solo, AI-assisted engineering",
+    brief: "An AI agent workflow that turns birth details into a Vedic astrology PDF report.",
+    summary: "An AI agent workflow for Claude Code that turns birth details into a Vedic astrology PDF report. A Python script calculates every planetary position first, so the model explains verified data instead of inventing it.",
+    problem:
+      "A language model can write a convincing astrology report and still get the planetary positions wrong, and those positions are the one part that has to be correct.",
+    solution:
+      "A Python script calculates the chart first with the Swiss Ephemeris. The AI agent may only use that result: it explains the data in simple language and formats it into a PDF report.",
+    outcome:
+      "A 5–6 page report where every position comes from a real calculation. It shows how I like to build AI features: the model explains verified data and never invents it.",
+    highlights: [
+      "A Python script calculates every planetary position before the AI writes anything",
+      "Draws four birth charts from the same calculated data",
+      "Answers the person's own questions, or writes a general reading if there are none",
+      "Treats each request separately, so one person's data never reaches another report",
+    ],
+    tech: ["Python", "Claude Code", "Swiss Ephemeris", "PDF generation"],
+    image: "/kundli_report.png",
+    imageAlt: "Kundli Report Generator PDF output",
+    imagePosition: "left",
+    privateSource: true,
+    links: [],
+    featured: false,
+  },
+  {
+    slug: "jagdish-panipuri",
+    title: "Jagdish Panipuri",
+    category: "Full-Stack Platform",
+    period: "2026",
+    role: "Solo full-stack engineer, client project",
+    brief: "An ordering platform for a cafe: menu and cart, admin area and live order status.",
+    summary: "An ordering platform for a cafe client: menu and cart for customers, an admin area for staff, and live order status. Validation schemas and the API client are generated from one OpenAPI spec.",
+    problem:
+      "The cafe needed an online ordering site that real customers could use and that would stay easy to maintain after launch.",
+    solution:
+      "Built a pnpm monorepo where the website and the API server share one layer for database access, Zod validation and a typed API client, so both sides follow the same contracts.",
+    outcome:
+      "Shipped end to end, with the frontend on Vercel and the backend on Hostinger, and a separate build pipeline for each.",
+    highlights: [
+      "Live order status board that updates through server-sent events",
+      "Admin area for the menu, orders, branches, gallery, users and analytics",
+      "Validation and the API client are generated from one OpenAPI spec",
+      "Customers can browse the menu, order from a cart and track their order",
+    ],
+    tech: ["React", "Express.js", "PostgreSQL", "TypeScript", "Vite", "Drizzle ORM", "Zod", "pnpm workspaces"],
+    image: "/jagdish_panipuri.png",
+    imageAlt: "Jagdish Panipuri cafe ordering platform interface",
+    imagePosition: "left",
+    links: [{ label: "GitHub", href: "https://github.com/Miten-Kumar/jagdishpanipuri" }],
+    featured: false,
   },
   {
     slug: "hikayat-dubai",
@@ -103,6 +225,7 @@ export const projects: Project[] = [
     category: "Interactive Web Experience",
     period: "2026",
     role: "Independent design and development",
+    brief: "A bilingual story of Dubai with a timeline, a then-and-now slider and a guided tour.",
     summary:
       "A bilingual story of Dubai with an interactive timeline, a then-and-now comparison slider, and a guided visual presentation.",
     problem:
@@ -111,6 +234,12 @@ export const projects: Project[] = [
       "Built a responsive static site with right-to-left Arabic layouts, keyboard-accessible controls, and direct links to timeline milestones.",
     outcome:
       "Published a live demo on Netlify that opens directly at the 2017 milestone.",
+    highlights: [
+      "Full English and Arabic versions, with a right-to-left layout for Arabic",
+      "Interactive timeline where every milestone has its own direct link",
+      "Then-and-now comparison slider and a guided visual presentation",
+      "Plain HTML, CSS and JavaScript, with no packages or API keys needed",
+    ],
     tech: ["HTML", "CSS", "JavaScript", "Netlify"],
     image: "/hikayat-dubai.png",
     imageAlt: "Hikayat Dubai homepage with an illustrated portrait, a falcon and the Dubai skyline",
@@ -121,121 +250,10 @@ export const projects: Project[] = [
         href: "https://idyllic-crostata-20aa4a.netlify.app/?lang=en#journey-2017",
       },
       {
-        label: "Source",
+        label: "GitHub",
         href: "https://github.com/Miten-kumar/Hikayat-Dubai",
       },
     ],
-    featured: true,
-  },
-  {
-    slug: "fintech-investment-platform",
-    title: "Fintech Investment Platform",
-    category: "Fintech / Web3",
-    period: "2023",
-    role: "Software Engineer, Aspire SoftServ",
-    summary:
-      "A blockchain-based fund investment and asset management platform, built with real KYC and payment rails instead of a crypto-only demo.",
-    problem:
-      "A blockchain fund investment and asset management platform still needed to be usable by real investors — which meant standard identity verification and payment processing, not just wallet connections.",
-    solution:
-      "Integrated KYC verification via ShuftiPro and payments via Plaid into the core investment platform, and contributed to its animated marketing website.",
-    outcome:
-      "A production Web3 investment platform with the compliance and payment plumbing real investors expect, not just a token demo.",
-    tech: ["Next.js", "TypeScript", "GraphQL", "Tailwind CSS"],
-    links: [],
-    featured: false,
-  },
-  {
-    slug: "dockerize-base-project",
-    title: "Dockerize Your Base Project",
-    category: "DevOps Tooling",
-    period: "2023",
-    role: "Solo, tooling",
-    summary:
-      "A cross-platform (Windows/macOS/Linux) shell + PowerShell script that Dockerizes a base React/Node/Angular project from a simple set of user prompts.",
-    problem: "",
-    solution: "",
-    outcome: "",
-    tech: ["Shell scripting", "PowerShell", "Docker"],
-    links: [],
-    featured: false,
-  },
-  {
-    slug: "blog-site",
-    title: "Blog Site",
-    category: "MERN Stack",
-    period: "2023",
-    role: "Solo, MERN stack",
-    summary:
-      "A full CRUD blog app with sign-in/sign-up: React frontend, Node.js + MongoDB backend, image uploads, and full create/read/update/delete post management.",
-    problem: "",
-    solution: "",
-    outcome: "",
-    tech: ["React", "Node.js", "MongoDB Atlas"],
-    links: [],
-    featured: false,
-  },
-  {
-    slug: "kundli-report-generator",
-    title: "Project Kundal",
-    category: "AI Engineering",
-    period: "2026",
-    role: "Solo, AI-assisted engineering",
-    summary: "An AI-assisted tool that turns birth details into a personalized, astronomically accurate Vedic astrology report — built to run inside Claude Code.",
-    problem:
-      "Generating a real 5–6 page Vedic astrology (Jyotish) PDF report from just a birth date/time/place, without letting an LLM hallucinate the one part that actually has to be correct: the planetary positions.",
-    solution:
-      "Rather than letting the model guess, the chart is computed with a real sidereal Swiss Ephemeris calculation in Python first, so every placement is astronomically accurate before the AI ever writes a word of interpretation — then that data is formatted into a polished, shareable PDF from natural-language input.",
-    outcome:
-      "A small, concrete showcase of the AI engineering I care about: pairing an LLM with a deterministic, verifiable data source instead of trusting it to invent facts, then wrapping the result in a genuinely usable document.",
-    tech: ["Python", "Claude Code", "Swiss Ephemeris", "PDF generation"],
-    image: "/kundli_report.png",
-    imageAlt: "Kundli Report Generator PDF output",
-    imagePosition: "left",
-    links: [{ label: "Source", href: "https://github.com/Miten-Kumar/kundli-report-generator" }],
-    featured: true,
-  },
-  {
-    slug: "jagdish-panipuri",
-    title: "Jagdish Panipuri",
-    category: "Full-Stack Platform",
-    period: "2026",
-    role: "Solo full-stack engineer, client project",
-    summary: "A production ordering platform for a real cafe client, built as a typed pnpm monorepo instead of a throwaway app.",
-    problem:
-      "A cafe needed a real online ordering site — not a demo, something that could go live for actual customers and survive being maintained after launch.",
-    solution:
-      "Structured the whole project as a pnpm monorepo: the cafe-website frontend and api-server backend live in their own workspaces but share a common lib/ layer for database access, Zod-validated schemas, and a typed API client — so the same contracts drive both sides instead of duplicating types by hand.",
-    outcome:
-      "Shipped to production end to end: the frontend deployed on Vercel, the backend shipped independently to Hostinger, with SPA route fallbacks and environment-specific build pipelines for each target. It's how I now approach client work — typed end-to-end, workspace-isolated, deployed for real users rather than left as a local demo.",
-    tech: ["TypeScript", "Next.js", "Zod", "pnpm workspaces", "Vercel", "Hostinger"],
-    image: "/jagdish_panipuri.png",
-    imageAlt: "Jagdish Panipuri cafe ordering platform interface",
-    imagePosition: "left",
-    links: [{ label: "Source", href: "https://github.com/Miten-Kumar/jagdishpanipuri" }],
-    featured: true,
-  },
-  {
-    slug: "apple-sso-nextauth",
-    title: "Apple SSO with NextAuth",
-    category: "Auth Integration",
-    period: "2023",
-    role: "Frontend integration",
-    summary:
-      "A working proof of concept wiring Apple Sign In into a Next.js app through NextAuth, alongside its usual Google/GitHub/Facebook providers.",
-    problem:
-      "Apple Sign In has a stricter, less forgiving setup than Google or GitHub OAuth — a private key file, a Services ID, and redirect/domain verification that's easy to get subtly wrong.",
-    solution:
-      "Built a real-world proof of concept integrating Apple SSO into a Next.js app through NextAuth: configuring the Apple Developer account and key file, wiring up the NextAuth provider, and handling the response flow end to end.",
-    outcome:
-      "A working reference implementation for a sign-in flow most tutorials get wrong on the Apple-specific edge cases.",
-    tech: ["Next.js", "NextAuth"],
-    image: "/apple-sso.png",
-    imageAlt: "Apple SSO with NextAuth demo",
-    links: [],
     featured: false,
   },
 ];
-
-export const featuredProjects = projects.filter((p) => p.featured);
-export const otherProjects = projects.filter((p) => !p.featured);

@@ -6,13 +6,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/BrandIcons";
 import { site } from "@/data/site";
-import { cn, scrollToTop } from "@/lib/utils";
+import { cn, goHome, sectionIdFor } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-
-function sectionIdFor(href: string) {
-  return href.startsWith("#") ? href.slice(1) : "top";
-}
 
 export function MobileNav({ activeId }: { activeId: string }) {
   const [open, setOpen] = useState(false);
@@ -94,7 +90,7 @@ export function MobileNav({ activeId }: { activeId: string }) {
                     href={item.href}
                     onClick={(e) => {
                       setOpen(false);
-                      if (item.href === "/") scrollToTop(e);
+                      if (item.href === "/") goHome(e);
                     }}
                     initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -112,7 +108,7 @@ export function MobileNav({ activeId }: { activeId: string }) {
 
             <div className="section flex flex-col gap-6 py-8">
               <Button asChild size="lg" onClick={() => setOpen(false)}>
-                <a href="#contact">Let&rsquo;s work together</a>
+                <a href="/#contact">Let&rsquo;s work together</a>
               </Button>
               <div className="flex items-center gap-4 text-muted-foreground">
                 <a href={site.social.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="icon-tile h-11 w-11 rounded-full">

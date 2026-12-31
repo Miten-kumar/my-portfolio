@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     template: `%s — ${site.name}`,
   },
   description: site.description,
+  alternates: { canonical: "/" },
   keywords: [
     "Miten Patel",
     "Software Engineer",
@@ -34,6 +35,11 @@ export const metadata: Metadata = {
     "Next.js",
     "TypeScript",
     "NestJS",
+    "Python",
+    "AI Engineer",
+    "LLM",
+    "MCP",
+    "RAG",
   ],
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
@@ -76,6 +82,12 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="font-sans">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-primary-foreground dark:focus:text-background"
+        >
+          Skip to content
+        </a>
         <NotificationProvider>
           <Navbar />
           {children}

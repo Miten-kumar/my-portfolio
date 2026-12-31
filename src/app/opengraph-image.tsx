@@ -16,9 +16,9 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "80px",
-          background: "#ffffff",
+          background: "#ebecf2",
           backgroundImage:
-            "radial-gradient(circle at 82% 22%, rgba(37,99,235,0.14), transparent 55%)",
+            "radial-gradient(circle at 82% 22%, rgba(240,39,79,0.12), transparent 55%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -28,11 +28,11 @@ export default function OpengraphImage() {
               width: 10,
               height: 10,
               borderRadius: 999,
-              background: "#2563eb",
+              background: "#f0274f",
             }}
           />
           <span style={{ color: "#6b7280", fontSize: 24, letterSpacing: 4 }}>
-            SOFTWARE ENGINEER
+            FULL-STACK & AI SOFTWARE ENGINEER
           </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -40,10 +40,10 @@ export default function OpengraphImage() {
             {site.name}
           </span>
           <span style={{ color: "#6b7280", fontSize: 30, maxWidth: 820 }}>
-            Building production B2B SaaS systems, end to end.
+            AI assistants, MCP servers and multi-tenant SaaS, built for production.
           </span>
         </div>
-        <span style={{ color: "#2563eb", fontSize: 22, letterSpacing: 2 }}>
+        <span style={{ color: "#f0274f", fontSize: 22, letterSpacing: 2 }}>
           {site.url.replace("https://", "")}
         </span>
       </div>

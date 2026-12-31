@@ -1,23 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Download } from "lucide-react";
 import { site } from "@/data/site";
-import { cn, scrollToTop } from "@/lib/utils";
+import { cn, goHome, sectionIdFor } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
-// "Home" is a same-page scroll-to-top, not a "/#top" hash - so it needs its
-// own section id ("top", matching Hero's id) since its href is just "/".
-function sectionIdFor(href: string) {
-  return href.startsWith("#") ? href.slice(1) : "top";
-}
-
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const activeId = useActiveSection(site.nav.map((item) => sectionIdFor(item.href)));
+  const visibleId = useActiveSection(site.nav.map((item) => sectionIdFor(item.href)));
+  // Project pages belong to the Portfolio section.
+  const activeId = usePathname().startsWith("/projects/") ? "work" : visibleId;
 
   useEffect(() => {
     let ticking = false;
@@ -48,7 +45,7 @@ export function Navbar() {
           <ThemeToggle />
           <a
             href="/"
-            onClick={scrollToTop}
+            onClick={goHome}
             className="text-base font-semibold uppercase tracking-[0.15em] text-foreground"
           >
             Miten
@@ -62,9 +59,9 @@ export function Navbar() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  onClick={item.href === "/" ? scrollToTop : undefined}
+                  onClick={item.href === "/" ? goHome : undefined}
                   className={cn(
-                    "rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-all duration-fast",
+                    "rounded-full px-2 py-1.5 font-mono xl:px-3 text-xs uppercase tracking-wider transition-all duration-fast",
                     isActive
                       ? "neu-inset text-primary"
                       : "text-muted-foreground hover:text-foreground"

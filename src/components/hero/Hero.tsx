@@ -14,8 +14,8 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 const roles = [
   "a Software Engineer.",
   "a Full-Stack Developer.",
-  "a Vibe Coder.",
-  "a Problem Solver."
+  "an AI Engineer.",
+  "a Problem Solver.",
 ];
 const socials = [
   { href: site.social.github, label: "GitHub", Icon: GithubIcon },
@@ -50,7 +50,7 @@ export function Hero() {
           className="flex flex-col gap-6"
         >
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">
-            Welcome to my world
+            Full-stack &amp; AI engineering
           </span>
 
           <h1>
@@ -59,7 +59,7 @@ export function Hero() {
             <TypedRole roles={roles} />
           </h1>
 
-          <p className="max-w-xl text-lg">{about.paragraphs[0]}</p>
+          <p className="max-w-xl text-lg">{about.intro}</p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Button asChild size="lg">
@@ -76,8 +76,8 @@ export function Hero() {
 
           <div className="mt-4 flex flex-wrap items-center gap-x-12 gap-y-6">
             <div>
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-                Find with me
+              <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                Find me on
               </p>
               <div className="flex items-center gap-3">
                 {socials.map(({ href, label, Icon }) => (
@@ -96,8 +96,8 @@ export function Hero() {
             </div>
 
             <div>
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-                Best skill on
+              <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                Top skills
               </p>
               <div className="flex items-center gap-3">
                 {skillMarks.map((mark) => (
@@ -114,34 +114,19 @@ export function Hero() {
           initial={reducedMotion ? false : { opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          className="relative mx-auto aspect-[4/5] w-full max-w-[420px]"
+          className="relative mx-auto aspect-[1199/1267] w-full max-w-[460px]"
         >
-          {/* Decorative backdrop card, offset up-left - the cutout photo is
-              sized larger than it and anchored bottom-right, so the figure
-              itself crosses past its edge instead of being cropped into
-              it. */}
-          <div className="neu-raised absolute inset-y-[8%] left-0 right-[22%] rounded-[2rem]" aria-hidden />
-          <div className="absolute -right-[8%] bottom-0 left-[8%] top-[-4%]">
-            <Image
-              src="/my-image.png"
-              alt={site.name}
-              fill
-              priority
-              sizes="(min-width: 1024px) 460px, 95vw"
-              className="object-contain object-bottom dark:hidden"
-            />
-            {/* my-image.png has a light backdrop baked in, so dark mode uses a cutout. */}
-            <Image
-              src="/my-image-cutout.webp"
-              alt={site.name}
-              fill
-              // Loaded up front so it is ready the moment the theme switches.
-              loading="eager"
-              sizes="(min-width: 1024px) 460px, 95vw"
-              className="hidden object-contain object-bottom dark:block"
-              style={{ maskImage: "linear-gradient(to bottom, black 84%, transparent 96%)" }}
-            />
-          </div>
+          {/* The card starts below the head, so the figure rises out of it, and
+              its rounded bottom corners also trim the ends of the desk. */}
+          <div className="neu-raised absolute inset-x-0 bottom-0 top-[16%] rounded-[2rem]" aria-hidden />
+          <Image
+            src="/avatar.webp"
+            alt={site.name}
+            fill
+            priority
+            sizes="(min-width: 1024px) 460px, 95vw"
+            className="rounded-b-[2rem] object-contain object-bottom"
+          />
         </motion.div>
       </div>
     </section>

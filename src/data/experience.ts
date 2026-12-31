@@ -14,19 +14,19 @@ export type ExperienceEntry = {
 // the source of truth for dates, metrics, and framing. One continuous role
 // at Aspire SoftServ since Feb 2023, with the enterprise supplier platform
 // as the primary, ongoing engagement and the earlier fintech platform work
-// underneath it. Client/product names are kept generic by design — no
-// disclosure of the underlying company products.
+// underneath it.
 export const experience: ExperienceEntry[] = [
   {
-    period: "Feb 2023 — Present",
-    company: "Aspire SoftServ Private Ltd",
+    period: "2025 — Present",
+    company: "Aspire SoftServ Private Ltd (since Feb 2023)",
     role: "Software Engineer (Full Stack Developer)",
-    project: "Enterprise Supplier Management Platform",
+    project: "SupplyHive, Supplier Performance Management Platform",
     current: true,
     summary:
       "Own client features end-to-end — from requirements and system design through production support — on a multi-tenant B2B platform with a NestJS/MongoDB backend, a React/TypeScript frontend, and an AI assistant built on Vertex AI (Gemini) and MCP tools.",
     highlights: [
-      "Built the Slack and Microsoft Teams integrations for the platform's AI assistant — workspace connection, account linking, a Slack slash command and Home tab, and replies formatted for each app — so users get answers without leaving chat",
+      "Built the platform's AI assistant in Python on Vertex AI (Gemini), and a custom MCP server that exposes product data and actions as assistant tools",
+      "Brought the assistant into Slack and Microsoft Teams — workspace connection, account linking, a Slack slash command and Home tab, and replies formatted for each app; now extending it to WhatsApp and Telegram",
       "Added per-client LLM providers with a bring-your-own-key option, so each client can run the assistant on its own AI account and control its own billing",
       "Own the AI summary and action-plan service on OpenAI — JSON-schema structured outputs, a concurrency limiter, retries and response caching to cut cost, with PII-safe prompt design",
       "Cut API payloads by ~90% and brought the slowest endpoints from ~9s to milliseconds across 20+ high-traffic endpoints, and rebuilt the Redis caching layer to eliminate stale-data bugs",
@@ -34,7 +34,7 @@ export const experience: ExperienceEntry[] = [
       "Led development of the parent/child supplier hierarchy — a self-referencing data model with branding inheritance and correct tenant isolation across 20+ branded client deployments",
       "Led an upgrade of 91 npm packages and Node.js 18 to 22 in two weeks with zero regressions; shipped 100+ client-facing features and mentor junior engineers",
     ],
-    tech: ["React", "TypeScript", "NestJS", "MongoDB", "Redis", "Bull Queue", "Vertex AI Gemini", "OpenAI API", "Claude", "MCP", "Slack API", "Microsoft Teams", "Auth0", "GCP"],
+    tech: ["React", "TypeScript", "NestJS", "Python", "MongoDB", "Redis", "Bull Queue", "Vertex AI Gemini", "OpenAI API", "Claude", "MCP", "Slack API", "Microsoft Teams", "Auth0", "GCP"],
     writing: [
       {
         title: "Taming the Bill: Strategies for Optimizing Infrastructure Costs in the Age of AI",
@@ -56,10 +56,10 @@ export const experience: ExperienceEntry[] = [
     ],
   },
   {
-    period: "2023",
+    period: "2023 — 2024",
     company: "Aspire SoftServ Private Ltd",
     role: "Software Engineer (Full Stack Developer)",
-    project: "Fintech Website — Blockchain Fund Investment & Asset Management",
+    project: "Fintech Platform, Blockchain Fund Investment & Asset Management",
     summary:
       "Built a blockchain-based investment platform with secure KYC and payment integrations, alongside its animated marketing website.",
     highlights: [
@@ -77,7 +77,39 @@ export const education = {
   detail: "CGPA 8.51 / 10",
 };
 
-export const certifications = [
-  { name: "AWS Certified Developer – Associate", issuer: "Amazon Web Services", period: "2026" },
-  { name: "Certified RAG & Agentic AI Engineer", issuer: "Aspire SoftServ", period: "Sep 2026" },
+export type Certification = {
+  name: string;
+  issuer: string;
+  period: string;
+  image: string;
+  imageWidth: number;
+  imageHeight: number;
+};
+
+// Names, issuers and dates follow the certificates shown in the images.
+export const certifications: Certification[] = [
+  {
+    name: "Aspire AWS Developer – Associate (DVA‑C03)",
+    issuer: "Aspire SoftServ",
+    period: "Dec 2026",
+    image: "/certificates/aws-developer.webp",
+    imageWidth: 1120,
+    imageHeight: 792,
+  },
+  {
+    name: "Certified RAG & Agentic AI Engineer",
+    issuer: "Aspire SoftServ",
+    period: "Sep 2026",
+    image: "/certificates/rag-agentic-ai.webp",
+    imageWidth: 1120,
+    imageHeight: 792,
+  },
+  {
+    name: "OWASP Web Security (MERN)",
+    issuer: "Aspire SoftServ",
+    period: "Jul 2025",
+    image: "/certificates/owasp-web-security.webp",
+    imageWidth: 918,
+    imageHeight: 647,
+  },
 ];

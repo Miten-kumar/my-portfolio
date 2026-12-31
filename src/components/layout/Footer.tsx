@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 import { GithubIcon, LinkedinIcon, TwitterIcon, InstagramIcon } from "@/components/icons/BrandIcons";
 import { site } from "@/data/site";
-import { scrollToTop } from "@/lib/utils";
+import { goHome, scrollToTop } from "@/lib/utils";
 
 const socials = [
   { href: site.social.github, label: "GitHub", Icon: GithubIcon },
@@ -17,7 +17,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border/60">
       <div className="section flex flex-col items-center gap-6 py-14 text-center">
-        <a href="/" onClick={scrollToTop} className="neu-raised flex h-16 w-16 items-center justify-center overflow-hidden rounded-full p-1">
+        <a href="/" onClick={goHome} className="neu-raised flex h-16 w-16 items-center justify-center overflow-hidden rounded-full p-1">
           <span className="relative block h-full w-full overflow-hidden rounded-full">
             <Image src="/my-image.png" alt={site.name} fill sizes="64px" className="object-cover" />
           </span>

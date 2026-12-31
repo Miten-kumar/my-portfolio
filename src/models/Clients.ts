@@ -6,6 +6,7 @@ interface IContact extends Document {
   lastName: string;
   email: string;
   description: string;
+  senderHash?: string;
   createdAt: Date;
 }
 
@@ -14,6 +15,7 @@ export const ContactSchema: Schema = new Schema({
   lastName: { type: String, },
   email: { type: String, required: true },
   description: { type: String ,required: true},
+  senderHash: { type: String, index: true },
   createdAt: { type: Date, default: Date.now },
 });
 
